@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صلاح ستور | Salah Store</title>
+
+<style>
+:root{
+  --navy:#172b3b;
+  --navy2:#203d52;
+  --gold:#c9a66b;
+  --cream:#f7f4ef;
+  --ink:#202b35;
+  --muted:#777;
+  --line:#e9e5df;
+  --red:#d94a45;
+  --green:#26845b;
+  --shadow:0 5px 22px rgba(23,43,59,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:#fff;color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1240px,94%);margin:auto}
+
+.announcement{
+  background:var(--navy);color:#fff;text-align:center;
+  padding:10px;font-size:13px
+}
+.announcement span{color:var(--gold);font-weight:bold}
+
+/* HEADER */
+.header{
+  background:#fff;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:50
+}
+.header-main{
+  min-height:83px;
+  display:grid;
+  grid-template-columns:210px minmax(0,1fr) 145px;
+  gap:22px;
+  align-items:center;
+  direction:rtl;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--navy);
+  font-weight:900;
+  font-size:20px;
+  white-space:nowrap;
+  min-width:0;
+  width:100%;
+  overflow:hidden;
+}
+.logo-mark{
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  background:var(--navy);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  font-size:22px;
+}
+.logo-text{
+  min-width:0;
+  display:block;
+  line-height:1.2;
+}
+.logo small{
+  display:block;
+  font-size:9px;
+  color:#8a7554;
+  letter-spacing:1.5px;
+  margin-top:4px;
+}
+.search-wrap{
+  position:relative;
+  width:100%;
+  min-width:0;
+}
+.search-box{
+  height:46px;
+  display:flex;
+  align-items:center;
+  background:#f5f5f5;
+  border:1px solid #e9e9e9;
+  border-radius:7px;
+  overflow:hidden;
+  width:100%;
+}
+.search-box input{
+  border:0;
+  outline:0;
+  background:transparent;
+  width:100%;
+  min-width:0;
+  height:100%;
+  padding:0 16px;
+}
+.search-box button{
+  height:100%;
+  width:55px;
+  flex:0 0 55px;
+  border:0;
+  background:var(--gold);
+  color:#fff;
+  font-size:19px;
+}
+.header-actions{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:13px;
+  min-width:0;
+}
+.action-btn{
+  border:0;
+  background:none;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-weight:bold;
+  font-size:13px;
+  white-space:nowrap;
+}
+.cart-icon{position:relative;font-size:24px}
+.cart-count{
+  position:absolute;
+  top:-9px;
+  right:-10px;
+  background:var(--red);
+  color:white;
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+}
+.search-results{
+  display:none;
+  position:absolute;
+  top:51px;
+  inset-inline:0;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:var(--shadow);
+  max-height:350px;
+  overflow:auto;
+  z-index:80;
+}
+.search-result{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+.search-result img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  background:#fafafa;
+  border-radius:5px
+}
+.search-result strong{font-size:13px}
+.search-result small{
+  display:block;
+  color:var(--green);
+  margin-top:5px
+}
+
+.nav{border-top:1px solid #f1eee9;background:#fff}
+.nav-inner{
+  display:flex;
+  align-items:center;
+  gap:29px;
+  min-height:45px;
+  overflow-x:auto;
+  white-space:nowrap
+}
+.nav a{font-size:13px;font-weight:bold;color:#394550}
+.nav a:hover,.nav .nav-home{color:#b38e51}
+
+.hero{background:var(--cream);padding:24px 0}
+.hero-banner{
+  min-height:350px;
+  border-radius:12px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:linear-gradient(110deg,#172b3b,#29495c);
+  color:white
+}
+.hero-content{
+  padding:45px 7%;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center
+}
+.hero-tag{color:var(--gold);font-weight:bold;font-size:14px;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.3;margin:0 0 15px}
+.hero p{color:#e1e5e8;font-size:15px;line-height:1.9;max-width:430px;margin:0 0 25px}
+.primary-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 28px;
+  border:0;
+  border-radius:5px;
+  background:var(--gold);
+  color:#172b3b;
+  font-weight:bold
+}
+.hero-art{
+  min-height:350px;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 50% 45%,rgba(201,166,107,.28),transparent 48%),linear-gradient(135deg,#28495c,#142a3a)
+}
+.hero-symbol{font-size:130px;color:var(--gold)}
+
+.section{padding:28px 0 18px}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px
+}
+.section-heading h2{margin:0;font-size:22px;color:var(--navy)}
+.section-heading h2:after{
+  content:"";
+  display:block;
+  width:45px;
+  height:3px;
+  background:var(--gold);
+  margin-top:9px;
+  border-radius:5px
+}
+.section-link{font-size:13px;color:#a17d45;font-weight:bold}
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:20px 12px
+}
+.category-card{
+  border:0;
+  background:transparent;
+  text-align:center;
+  cursor:pointer;
+  min-width:0;
+  padding:5px
+}
+.category-circle{
+  width:112px;
+  height:112px;
+  max-width:100%;
+  margin:0 auto 12px;
+  border-radius:50%;
+  overflow:hidden;
+  background:#f5f1e9;
+  border:1px solid #e9e2d6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.25s
+}
+.category-circle img{width:100%;height:100%;object-fit:cover}
+.category-placeholder{font-size:42px;color:var(--gold)}
+.category-card:hover .category-circle{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow);
+  border-color:var(--gold)
+}
+.category-card h3{font-size:13px;color:var(--navy);margin:0;line-height:1.6}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px
+}
+.product-card{
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  overflow:hidden;
+  transition:.2s;
+  min-width:0
+}
+.product-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.product-image{
+  height:205px;
+  background:#faf9f7;
+  display:grid;
+  place-items:center;
+  padding:15px;
+  cursor:pointer
+}
+.product-image img{width:100%;height:100%;object-fit:contain}
+.product-info{padding:13px}
+.product-name{
+  font-size:14px;
+  font-weight:bold;
+  color:#293844;
+  line-height:1.6;
+  min-height:44px;
+  cursor:pointer;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden
+}
+.product-desc{
+  font-size:11px;
+  color:#858585;
+  line-height:1.5;
+  margin-top:5px;
+  min-height:16px;
+  display:-webkit-box;
+  -webkit-line-clamp:1;
+  -webkit-box-orient:vertical;
+  overflow:hidden
+}
+.product-price{font-weight:900;color:var(--navy);font-size:16px;margin:12px 0}
+.stock-label{color:var(--green);font-size:11px;margin-bottom:10px}
+.stock-label.out{color:var(--red)}
+.add-btn{
+  width:100%;
+  border:1px solid var(--navy);
+  color:var(--navy);
+  background:white;
+  border-radius:5px;
+  padding:10px 7px;
+  font-size:12px;
+  font-weight:bold
+}
+.add-btn:hover:not(:disabled){background:var(--navy);color:#fff}
+.add-btn:disabled{background:#eee;color:#999;border-color:#eee;cursor:not-allowed}
+.empty-state{
+  grid-column:1/-1;
+  text-align:center;
+  padding:45px 15px;
+  color:#888;
+  background:#fafafa;
+  border-radius:8px
+}
+.loading{grid-column:1/-1;text-align:center;padding:35px;color:#777}
+.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.filter-btn{
+  border:1px solid var(--line);
+  background:#fff;
+  color:#555;
+  padding:9px 17px;
+  border-radius:30px;
+  font-size:12px
+}
+.filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.wide-promo{
+  margin:28px 0;
+  background:var(--navy);
+  border-radius:10px;
+  color:#fff;
+  padding:30px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px
+}
+.wide-promo h2{margin:0 0 9px;font-size:24px}
+.wide-promo p{margin:0;color:#d4dce1;font-size:13px;line-height:1.8}
+.promo-icon{font-size:65px;color:var(--gold)}
+
+.benefits{background:#f8f6f2;padding:27px 0;margin-top:30px}
+.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.benefit{display:flex;align-items:center;gap:13px}
+.benefit-icon{
+  width:44px;
+  height:44px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#fff;
+  display:grid;
+  place-items:center;
+  color:#a7834e;
+  font-size:21px
+}
+.benefit strong{display:block;color:var(--navy);font-size:13px}
+.benefit small{color:#888;font-size:11px;display:block;margin-top:5px}
+
+footer{background:#142838;color:#fff;padding:38px 0 18px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px}
+footer h3{color:var(--gold);font-size:17px;margin-top:0}
+footer p,footer a{color:#d1d9de;font-size:12px;line-height:2}
+.footer-links{display:grid;gap:7px}
+.footer-bottom{
+  border-top:1px solid #ffffff20;
+  text-align:center;
+  padding-top:17px;
+  margin-top:25px;
+  color:#aebbc3;
+  font-size:11px
+}
+
+/* اللوحات */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:100;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .25s,visibility .25s
+}
+.overlay.show{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto
+}
+.drawer{
+  position:fixed;
+  top:0;
+  bottom:0;
+  width:min(450px,94vw);
+  max-width:100%;
+  background:#fff;
+  z-index:110;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 0 30px #0002;
+  inset-inline-end:0;
+  visibility:hidden;
+  pointer-events:none;
+  opacity:0;
+  transform:translateX(110%);
+  transition:transform .25s ease,opacity .25s ease,visibility .25s ease
+}
+html[dir="ltr"] .drawer{transform:translateX(-110%)}
+.drawer.open{
+  visibility:visible;
+  pointer-events:auto;
+  opacity:1;
+  transform:translateX(0)!important
+}
+.drawer-head{
+  padding:19px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0
+}
+.drawer-head h2{font-size:18px;color:var(--navy);margin:0}
+.close-btn{
+  border:0;
+  background:#f2f2f2;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  font-size:24px;
+  color:#555;
+  display:grid;
+  place-items:center
+}
+.close-btn:hover{background:#e6e6e6}
+.drawer-body{padding:17px;overflow-y:auto;flex:1;min-height:0}
+.drawer-foot{padding:17px;border-top:1px solid var(--line);background:#fff;flex-shrink:0}
+
+.cart-item{
+  display:grid;
+  grid-template-columns:65px 1fr auto;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line)
+}
+.cart-item img{
+  width:65px;
+  height:65px;
+  object-fit:contain;
+  background:#fafafa;
+  border-radius:6px
+}
+.cart-item h4{margin:0 0 7px;font-size:13px}
+.cart-item small{color:var(--green);font-weight:bold}
+.qty-control{display:flex;align-items:center;gap:9px;margin-top:10px}
+.qty-control button{
+  border:1px solid var(--line);
+  background:#fff;
+  width:25px;
+  height:25px;
+  border-radius:4px
+}
+.remove-btn{border:0;background:none;color:var(--red);font-size:11px;margin-top:8px}
+.total-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:13px;
+  font-weight:bold;
+  color:var(--navy)
+}
+.full-btn{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:5px;
+  background:var(--navy);
+  color:#fff;
+  font-weight:bold
+}
+.full-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.form-group{margin-bottom:14px}
+.form-group label{
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:7px;
+  color:#43515c
+}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;
+  border:1px solid #ddd;
+  border-radius:5px;
+  padding:12px;
+  outline:0;
+  background:#fff;
+  color:#222
+}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group textarea{resize:vertical;min-height:75px}
+.form-note{font-size:11px;color:#888;line-height:1.8}
+.checkout-error{color:var(--red);font-size:12px;margin:10px 0}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .header-main{
+    grid-template-columns:180px minmax(0,1fr) 125px;
+    gap:14px
+  }
+  .logo{font-size:18px}
+  .logo-mark{width:36px;height:36px;flex-basis:36px}
+  .category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .category-circle{width:100px;height:100px}
+}
+@media(max-width:850px){
+  .header-main{
+    grid-template-columns:155px minmax(0,1fr) 105px;
+    gap:10px
+  }
+  .logo{font-size:16px;gap:7px}
+  .logo-mark{width:33px;height:33px;flex-basis:33px}
+  .logo small{font-size:8px;letter-spacing:1px}
+  .header-actions{gap:8px}
+  .action-text{display:none}
+  .hero-banner{min-height:320px}
+  .hero-art{min-height:320px}
+  .hero-content{padding:30px 6%}
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .announcement{font-size:11px;padding:8px}
+  .header-main{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:10px;
+    padding:12px 0
+  }
+  .logo{font-size:19px}
+  .logo-mark{width:35px;height:35px;flex-basis:35px}
+  .logo small{font-size:9px}
+  .search-wrap{grid-column:1/-1;grid-row:2}
+  .search-box{height:42px}
+  .header-actions{grid-column:2;grid-row:1}
+  .nav-inner{gap:22px;min-height:42px}
+  .nav a{font-size:12px}
+  .hero{padding:13px 0}
+  .hero-banner{grid-template-columns:1fr;min-height:0}
+  .hero-content{padding:28px 22px 22px}
+  .hero h1{font-size:29px}
+  .hero p{font-size:13px;margin-bottom:18px}
+  .hero-art{min-height:120px}
+  .hero-symbol{font-size:75px}
+  .section{padding:18px 0 12px}
+  .section-heading h2{font-size:18px}
+  .category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 5px}
+  .category-circle{width:70px;height:70px;margin-bottom:8px}
+  .category-placeholder{font-size:29px}
+  .category-card h3{font-size:10px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-image{height:155px;padding:10px}
+  .product-info{padding:10px}
+  .product-name{font-size:12px;min-height:39px}
+  .product-price{font-size:14px;margin:9px 0}
+  .add-btn{font-size:11px;padding:9px 5px}
+  .wide-promo{padding:22px 17px;margin:20px 0}
+  .wide-promo h2{font-size:18px}
+  .wide-promo p{font-size:11px}
+  .promo-icon{font-size:42px}
+  .benefit-grid{grid-template-columns:1fr;gap:17px}
+  .footer-grid{grid-template-columns:1fr;gap:18px}
+  .filter-row{gap:6px}
+  .filter-btn{padding:8px 12px;font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  <span>✨ SALAH STORE</span> — اكتشف منتجاتك المفضلة في مكان واحد
+</div>
+
+<header class="header">
+  <div class="container header-main">
+
+    <a href="#" class="logo">
+      <span class="logo-mark">S</span>
+      <span class="logo-text">SALAH STORE<small>BEAUTY & CARE</small></span>
+    </a>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <input id="productSearch" type="search" placeholder="ابحث عن منتجك المفضل...">
+        <button id="searchButton" aria-label="Search">⌕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="action-btn" id="languageButton">
+        <span>🌐</span><span class="action-text" id="languageText">English</span>
+      </button>
+      <button class="action-btn" id="openCart">
+        <span class="cart-icon">🛒<span class="cart-count" id="cartCount">0</span></span>
+        <span class="action-text" data-i18n="cart">السلة</span>
+      </button>
+    </div>
+
+  </div>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="nav-home" href="#" data-i18n="home">الرئيسية</a>
+      <a href="#categories" data-i18n="categories">الأقسام</a>
+      <a href="#products-section" data-i18n="allProducts">كل المنتجات</a>
+      <a href="#featured" data-i18n="featured">منتجات مختارة</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-tag" data-i18n="heroTag">مرحباً بك في صلاح ستور</div>
+        <h1 data-i18n="heroTitle">كل ما تحبه من الجمال والعناية</h1>
+        <p data-i18n="heroText">اكتشف مجموعة متنوعة من منتجات المكياج والعناية والعطور.</p>
+        <a href="#products-section" class="primary-btn" data-i18n="shopNow">تسوق الآن ←</a>
+      </div>
+      <div class="hero-art"><div class="hero-symbol">✦</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <section class="section" id="categories">
+    <div class="section-heading">
+      <h2 data-i18n="shopCategories">تسوق حسب القسم</h2>
+    </div>
+
+    <div class="category-grid">
+      <button class="category-card" data-category="makeup">
+        <div class="category-circle">
+          <img src="images/makeup.jpg" alt="المكياج" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="category-placeholder" style="display:none">💄</span>
+        </div>
+        <h3 data-i18n="makeup">المكياج</h3>
+      </button>
+
+      <button class="category-card" data-category="skin">
+        <div class="category-circle">
+          <img src="images/skincare.jpg" alt="العناية بالبشرة" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="category-placeholder" style="display:none">🧴</span>
+        </div>
+        <h3 data-i18n="skincare">العناية بالبشرة</h3>
+      </button>
+
+      <button class="category-card" data-category="hair">
+        <div class="category-circle">
+          <img src="images/haircare.jpg" alt="العناية بالشعر" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="category-placeholder" style="display:none">💇</span>
+        </div>
+        <h3 data-i18n="haircare">العناية بالشعر</h3>
+      </button>
+
+      <button class="category-card" data-category="menperfume">
+        <div class="category-circle">
+          <img src="images/men-perfume.jpg" alt="عطور رجالي" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="category-placeholder" style="display:none">🧴</span>
+        </div>
+        <h3 data-i18n="menPerfume">عطور رجالي</h3>
+      </button>
+
+      <button class="category-card" data-category="womenperfume">
+        <div class="category-circle">
+          <img src="images/women-perfume.jpg" alt="عطور حريمي" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="category-placeholder" style="display:none">🌸</span>
+        </div>
+        <h3 data-i18n="womenPerfume">عطور حريمي</h3>
+      </button>
+
+      <button class="category-card" data-category="vitamins">
+        <div class="category-circle">
+          <img src="images/vitamins.jpg" alt="فيتامينات ومكملات" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="category-placeholder" style="display:none">💊</span>
+        </div>
+        <h3 data-i18n="vitamins">فيتامينات ومكملات</h3>
+      </button>
+
+      <button class="category-card" data-category="personal">
+        <div class="category-circle">
+          <img src="images/personal-care.jpg" alt="العناية الشخصية" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="category-placeholder" style="display:none">✨</span>
+        </div>
+        <h3 data-i18n="personalCare">العناية الشخصية</h3>
+      </button>
+
+      <button class="category-card" data-category="baby">
+        <div class="category-circle">
+          <img src="images/baby.jpg" alt="الأم والطفل" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="category-placeholder" style="display:none">🍼</span>
+        </div>
+        <h3 data-i18n="baby">الأم والطفل</h3>
+      </button>
+    </div>
+  </section>
+
+  <section class="section" id="featured">
+    <div class="section-heading">
+      <h2 data-i18n="featuredTitle">اختيارات مميزة</h2>
+      <a href="#products-section" class="section-link" data-i18n="viewAll">عرض الكل</a>
+    </div>
+    <div class="product-grid" id="featuredProducts">
+      <div class="loading">جاري تحميل المنتجات...</div>
+    </div>
+  </section>
+
+  <section class="wide-promo">
+    <div>
+      <h2 data-i18n="wideTitle">اختيارات تناسب ذوقك</h2>
+      <p data-i18n="wideText">تصفح منتجات صلاح ستور واختر المنتجات التي تناسبك.</p>
+    </div>
+    <div class="promo-icon">✦</div>
+  </section>
+
+  <section class="section" id="products-section">
+    <div class="section-heading">
+      <h2 data-i18n="allProducts">كل المنتجات</h2>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all" data-i18n="all">الكل</button>
+      <button class="filter-btn" data-filter="makeup" data-i18n="makeup">المكياج</button>
+      <button class="filter-btn" data-filter="skin" data-i18n="skincare">العناية بالبشرة</button>
+      <button class="filter-btn" data-filter="hair" data-i18n="haircare">العناية بالشعر</button>
+      <button class="filter-btn" data-filter="menperfume" data-i18n="menPerfume">عطور رجالي</button>
+      <button class="filter-btn" data-filter="womenperfume" data-i18n="womenPerfume">عطور حريمي</button>
+      <button class="filter-btn" data-filter="vitamins" data-i18n="vitamins">فيتامينات</button>
+      <button class="filter-btn" data-filter="personal" data-i18n="personalCare">العناية الشخصية</button>
+      <button class="filter-btn" data-filter="baby" data-i18n="baby">الأم والطفل</button>
+    </div>
+
+    <div class="product-grid" id="productsGrid">
+      <div class="loading">جاري تحميل المنتجات...</div>
+    </div>
+  </section>
+</div>
+
+<section class="benefits">
+  <div class="container benefit-grid">
+    <div class="benefit">
+      <div class="benefit-icon">🛍️</div>
+      <div><strong data-i18n="benefit1">تسوق بسهولة</strong><small data-i18n="benefit1Text">تصفح المنتجات واختر ما يناسبك</small></div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">📦</div>
+      <div><strong data-i18n="benefit2">تأكيد الطلب</strong><small data-i18n="benefit2Text">أدخل بياناتك لتسجيل طلبك</small></div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-icon">💬</div>
+      <div><strong data-i18n="benefit3">تواصل معنا</strong><small data-i18n="benefit3Text">نحن هنا لمساعدتك</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>SALAH STORE</h3>
+        <p data-i18n="footerAbout">وجهتك لاكتشاف منتجات المكياج والعناية والعطور.</p>
+      </div>
+      <div>
+        <h3 data-i18n="quickLinks">روابط سريعة</h3>
+        <div class="footer-links">
+          <a href="#" data-i18n="home">الرئيسية</a>
+          <a href="#categories" data-i18n="categories">الأقسام</a>
+          <a href="#products-section" data-i18n="allProducts">كل المنتجات</a>
+        </div>
+      </div>
+      <div>
+        <h3 data-i18n="storeName">صلاح ستور</h3>
+        <p data-i18n="footerMessage">شكراً لزيارتك متجرنا.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">©️ 2026 SALAH STORE — All Rights Reserved</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h2 data-i18n="yourCart">سلة التسوق</h2>
+    <button type="button" class="close-btn" data-close aria-label="إغلاق">×</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row">
+      <span data-i18n="total">الإجمالي</span>
+      <span id="cartTotal">0 EGP</span>
+    </div>
+    <button class="full-btn" id="checkoutButton" data-i18n="checkout">إتمام الطلب</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="checkoutDrawer">
+  <div class="drawer-head">
+    <h2 data-i18n="completeOrder">إكمال بيانات الطلب</h2>
+    <button type="button" class="close-btn" data-close aria-label="إغلاق">×</button>
+  </div>
+  <div class="drawer-body">
+    <form id="checkoutForm">
+      <div class="form-group">
+        <label data-i18n="customerName">الاسم بالكامل *</label>
+        <input id="customerName" required maxlength="100" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label data-i18n="phone">رقم الهاتف *</label>
+        <input id="customerPhone" required type="tel" maxlength="18" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label data-i18n="governorate">المحافظة *</label>
+        <input id="customerGovernorate" required maxlength="80">
+      </div>
+      <div class="form-group">
+        <label data-i18n="area">المنطقة *</label>
+        <input id="customerArea" required maxlength="100">
+      </div>
+      <div class="form-group">
+        <label data-i18n="address">العنوان بالتفصيل *</label>
+        <textarea id="customerAddress" required maxlength="300"></textarea>
+      </div>
+      <div class="form-group">
+        <label data-i18n="notes">ملاحظات إضافية</label>
+        <textarea id="customerNotes" maxlength="300"></textarea>
+      </div>
+      <p class="form-note" data-i18n="orderNote">بمجرد تأكيد الطلب سيتم تسجيل بيانات طلبك.</p>
+      <div class="checkout-error" id="checkoutError"></div>
+      <button class="full-btn" id="confirmOrderButton" type="submit" data-i18n="confirmOrder">تأكيد الطلب</button>
+    </form>
+  </div>
+</aside>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbw1mJoWtSzDZ9sphY77-E_mIFGUIA5oDKzVm0rYCFXhmsGkfaf7kvMfGLliyeFspmsjYA/exec";
+
+let products=[];
+let cart=[];
+let activeFilter="all";
+let language=localStorage.getItem("salahLanguage")||"ar";
+let searchTerm="";
+let submitting=false;
+
+const translations={
+ar:{
+cart:"السلة",home:"الرئيسية",categories:"الأقسام",allProducts:"كل المنتجات",
+featured:"منتجات مختارة",heroTag:"مرحباً بك في صلاح ستور",
+heroTitle:"كل ما تحبه من الجمال والعناية",
+heroText:"اكتشف مجموعة متنوعة من منتجات المكياج والعناية والعطور.",
+shopNow:"تسوق الآن ←",shopCategories:"تسوق حسب القسم",
+viewAll:"عرض الكل",makeup:"المكياج",skincare:"العناية بالبشرة",
+haircare:"العناية بالشعر",menPerfume:"عطور رجالي",
+womenPerfume:"عطور حريمي",vitamins:"فيتامينات ومكملات",
+personalCare:"العناية الشخصية",baby:"الأم والطفل",
+featuredTitle:"اختيارات مميزة",wideTitle:"اختيارات تناسب ذوقك",
+wideText:"تصفح منتجات صلاح ستور واختر المنتجات التي تناسبك.",
+all:"الكل",loading:"جاري تحميل المنتجات...",
+noProducts:"لا توجد منتجات متاحة حالياً.",noSearch:"لا توجد منتجات تطابق بحثك.",
+loadError:"حدث خطأ أثناء تحميل المنتجات. حاول تحديث الصفحة.",
+add:"أضف للسلة",out:"غير متوفر حالياً",available:"متاح",
+yourCart:"سلة التسوق",total:"الإجمالي",checkout:"إتمام الطلب",
+emptyCart:"السلة فارغة حالياً.",completeOrder:"إكمال بيانات الطلب",
+customerName:"الاسم بالكامل *",phone:"رقم الهاتف *",
+governorate:"المحافظة *",area:"المنطقة *",address:"العنوان بالتفصيل *",
+notes:"ملاحظات إضافية",orderNote:"بمجرد تأكيد الطلب سيتم تسجيل بيانات طلبك.",
+confirmOrder:"تأكيد الطلب",quickLinks:"روابط سريعة",storeName:"صلاح ستور",
+footerAbout:"وجهتك لاكتشاف منتجات المكياج والعناية والعطور.",
+footerMessage:"شكراً لزيارتك متجرنا.",
+benefit1:"تسوق بسهولة",benefit1Text:"تصفح المنتجات واختر ما يناسبك",
+benefit2:"تأكيد الطلب",benefit2Text:"أدخل بياناتك لتسجيل طلبك",
+benefit3:"تواصل معنا",benefit3Text:"نحن هنا لمساعدتك",
+searchPlaceholder:"ابحث عن منتجك المفضل...",remove:"حذف",
+stockError:"الكمية المطلوبة غير متاحة في المخزون.",
+emptyError:"أضف منتجات إلى السلة أولاً.",
+invalidPhone:"من فضلك أدخل رقم هاتف صحيح.",
+orderSuccess:"تم تسجيل طلبك بنجاح!",
+orderNotifyError:"تم تسجيل الطلب، لكن تعذر إرسال إشعار المتجر.",
+orderFailed:"تعذر تسجيل الطلب. حاول مرة أخرى.",
+sending:"جاري تسجيل الطلب..."
+},
+en:{
+cart:"Cart",home:"Home",categories:"Categories",allProducts:"All Products",
+featured:"Featured Products",heroTag:"Welcome to Salah Store",
+heroTitle:"Everything You Love in Beauty & Care",
+heroText:"Discover makeup, skincare, haircare and perfumes.",
+shopNow:"Shop Now →",shopCategories:"Shop by Category",
+viewAll:"View All",makeup:"Makeup",skincare:"Skincare",
+haircare:"Hair Care",menPerfume:"Men's Perfumes",
+womenPerfume:"Women's Perfumes",vitamins:"Vitamins & Supplements",
+personalCare:"Personal Care",baby:"Mother & Baby",
+featuredTitle:"Featured Picks",wideTitle:"Find Your Favorites",
+wideText:"Explore Salah Store products and choose what suits you.",
+all:"All",loading:"Loading products...",noProducts:"No products available right now.",
+noSearch:"No products match your search.",loadError:"Could not load products. Please refresh the page.",
+add:"Add to Cart",out:"Out of Stock",available:"Available",
+yourCart:"Shopping Cart",total:"Total",checkout:"Checkout",
+emptyCart:"Your cart is empty.",completeOrder:"Complete Your Order",
+customerName:"Full Name *",phone:"Phone Number *",governorate:"Governorate *",
+area:"Area *",address:"Full Address *",notes:"Additional Notes",
+orderNote:"Your order will be registered once you confirm.",
+confirmOrder:"Confirm Order",quickLinks:"Quick Links",storeName:"Salah Store",
+footerAbout:"Your destination for makeup, care and perfumes.",
+footerMessage:"Thank you for visiting our store.",
+benefit1:"Easy Shopping",benefit1Text:"Browse and choose your favorites",
+benefit2:"Order Confirmation",benefit2Text:"Enter your details to place an order",
+benefit3:"Contact Us",benefit3Text:"We are here to help",
+searchPlaceholder:"Search for your favorite product...",remove:"Remove",
+stockError:"Requested quantity is not available.",
+emptyError:"Please add products to your cart first.",
+invalidPhone:"Please enter a valid phone number.",
+orderSuccess:"Your order has been registered successfully!",
+orderNotifyError:"Order registered, but store notification could not be sent.",
+orderFailed:"Could not register the order. Please try again.",
+sending:"Submitting order..."
+}
+};
+
+function t(key){return translations[language][key]||key}
+
+function money(n){
+  return new Intl.NumberFormat("en-US",{maximumFractionDigits:2})
+    .format(Number(n)||0)+" EGP";
+}
+
+function esc(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function imageUrl(url){
+  if(!url)return "";
+  let value=String(url).trim();
+  const driveMatch=value.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  const openMatch=value.match(/[?&]id=([^&]+)/);
+  const id=driveMatch?driveMatch[1]:openMatch?openMatch[1]:null;
+  if(id&&value.includes("google.com")){
+    return "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w800";
+  }
+  return value;
+}
+
+function fallbackImage(){
+  return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="100%" height="100%" fill="#f7f4ef"/><text x="50%" y="50%" font-size="55" text-anchor="middle" dominant-baseline="middle" fill="#b69a70">SALAH</text></svg>'
+  );
+}
+
+function productCategory(p){
+  const v=String(p.category||"").toLowerCase();
+  if(v.includes("مكياج")||v.includes("makeup")||v.includes("cosmetic"))return "makeup";
+  if(v.includes("بشر")||v.includes("skin"))return "skin";
+  if(v.includes("شعر")||v.includes("hair"))return "hair";
+  if(v.includes("رجالي")||v.includes("رجال")||v.includes("men"))return "menperfume";
+  if(v.includes("حريمي")||v.includes("نساء")||v.includes("women"))return "womenperfume";
+  if(v.includes("فيتامين")||v.includes("مكمل")||v.includes("vitamin")||v.includes("supplement"))return "vitamins";
+  if(v.includes("طفل")||v.includes("أم")||v.includes("baby")||v.includes("mother"))return "baby";
+  return "personal";
+}
+
+function stockOf(p){
+  const n=Number(p.stock);
+  return Number.isFinite(n)?Math.max(0,n):0;
+}
+
+function findProduct(id){
+  return products.find(p=>String(p.id)===String(id));
+}
+
+async function loadProducts(){
+  try{
+    const response=await fetch(API_URL);
+    if(!response.ok)throw new Error("Network error");
+    const data=await response.json();
+    const list=Array.isArray(data)?data:
+      Array.isArray(data.products)?data.products:
+      Array.isArray(data.data)?data.data:[];
+
+    products=list.map(p=>({
+      ...p,id:String(p.id),name:String(p.name||""),
+      description:String(p.description||""),
+      price:Number(p.price)||0,stock:stockOf(p),
+      image:imageUrl(p.image)
+    }));
+
+    renderProducts();
+    renderFeatured();
+    updateCart();
+  }catch(error){
+    console.error(error);
+    document.getElementById("productsGrid").innerHTML=
+      '<div class="empty-state">'+esc(t("loadError"))+'</div>';
+    document.getElementById("featuredProducts").innerHTML=
+      '<div class="empty-state">'+esc(t("loadError"))+'</div>';
+  }
+}
+
+function productCard(p){
+  const stock=stockOf(p);
+  return `
+  <article class="product-card">
+    <div class="product-image" data-detail="${esc(p.id)}">
+      <img src="${esc(p.image||fallbackImage())}" alt="${esc(p.name)}"
+      onerror="this.onerror=null;this.src='${fallbackImage()}'">
+    </div>
+    <div class="product-info">
+      <div class="product-name" data-detail="${esc(p.id)}">${esc(p.name)}</div>
+      <div class="product-desc">${esc(p.description)}</div>
+      <div class="product-price">${money(p.price)}</div>
+      <div class="stock-label ${stock>0?"":"out"}">
+        ${stock>0?t("available")+" ("+stock+")":t("out")}
+      </div>
+      <button class="add-btn" data-add="${esc(p.id)}" ${stock>0?"":"disabled"}>
+        ${stock>0?t("add"):t("out")}
+      </button>
+    </div>
+  </article>`;
+}
+
+function getFilteredProducts(){
+  return products.filter(p=>{
+    const categoryOK=activeFilter==="all"||productCategory(p)===activeFilter;
+    const term=searchTerm.trim().toLowerCase();
+    const searchOK=!term||
+      p.name.toLowerCase().includes(term)||
+      p.description.toLowerCase().includes(term)||
+      String(p.category||"").toLowerCase().includes(term);
+    return categoryOK&&searchOK;
+  });
+}
+
+function renderProducts(){
+  const grid=document.getElementById("productsGrid");
+  const list=getFilteredProducts();
+  grid.innerHTML=list.length?list.map(productCard).join(""):
+    '<div class="empty-state">'+esc(searchTerm?t("noSearch"):t("noProducts"))+'</div>';
+}
+
+function renderFeatured(){
+  const list=products.slice(0,4);
+  document.getElementById("featuredProducts").innerHTML=list.length?
+    list.map(productCard).join(""):
+    '<div class="empty-state">'+esc(t("noProducts"))+'</div>';
+}
+
+function setFilter(filter){
+  activeFilter=filter;
+  document.querySelectorAll(".filter-btn").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.filter===filter);
+  });
+  renderProducts();
+}
+
+function addToCart(id){
+  const p=findProduct(id);
+  if(!p)return;
+  const existing=cart.find(x=>String(x.id)===String(id));
+  const current=existing?existing.qty:0;
+  if(current+1>stockOf(p)){alert(t("stockError"));return}
+  if(existing)existing.qty++;
+  else cart.push({id:String(id),qty:1});
+  updateCart();
+}
+
+function changeQty(id,amount){
+  const item=cart.find(x=>String(x.id)===String(id));
+  const p=findProduct(id);
+  if(!item||!p)return;
+  const next=item.qty+amount;
+  if(next<=0)cart=cart.filter(x=>String(x.id)!==String(id));
+  else if(next>stockOf(p)){alert(t("stockError"));return}
+  else item.qty=next;
+  updateCart();
+}
+
+function removeFromCart(id){
+  cart=cart.filter(x=>String(x.id)!==String(id));
+  updateCart();
+}
+
+function cartTotal(){
+  return cart.reduce((sum,item)=>{
+    const p=findProduct(item.id);
+    return sum+(p?p.price*item.qty:0);
+  },0);
+}
+
+function updateCart(){
+  document.getElementById("cartCount").textContent=
+    cart.reduce((sum,item)=>sum+item.qty,0);
+
+  const container=document.getElementById("cartItems");
+  if(!cart.length){
+    container.innerHTML='<div class="empty-state">'+esc(t("emptyCart"))+'</div>';
+  }else{
+    container.innerHTML=cart.map(item=>{
+      const p=findProduct(item.id);
+      if(!p)return "";
+      return `
+      <div class="cart-item">
+        <img src="${esc(p.image||fallbackImage())}" onerror="this.onerror=null;this.src='${fallbackImage()}'">
+        <div>
+          <h4>${esc(p.name)}</h4>
+          <small>${money(p.price)}</small>
+          <div class="qty-control">
+            <button data-qty="${esc(p.id)}" data-amount="-1">−</button>
+            <strong>${item.qty}</strong>
+            <button data-qty="${esc(p.id)}" data-amount="1">+</button>
+          </div>
+          <button class="remove-btn" data-remove="${esc(p.id)}">${t("remove")}</button>
+        </div>
+        <strong>${money(p.price*item.qty)}</strong>
+      </div>`;
+    }).join("");
+  }
+
+  document.getElementById("cartTotal").textContent=money(cartTotal());
+  document.getElementById("checkoutButton").disabled=!cart.length;
+}
+
+function showDrawer(id){
+  const drawer=document.getElementById(id);
+  if(!drawer)return;
+
+  document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("open"));
+  document.getElementById("overlay").classList.add("show");
+
+  requestAnimationFrame(()=>{
+    drawer.classList.add("open");
+  });
+
+  document.body.style.overflow="hidden";
+}
+
+function closeDrawers(){
+  document.querySelectorAll(".drawer").forEach(d=>{
+    d.classList.remove("open");
+  });
+
+  document.getElementById("overlay").classList.remove("show");
+  document.body.style.overflow="";
+}
+
+function showSearchResults(){
+  const box=document.getElementById("searchResults");
+  const term=document.getElementById("productSearch").value.trim().toLowerCase();
+
+  if(!term){
+    box.style.display="none";
+    box.innerHTML="";
+    return;
+  }
+
+  const matches=products.filter(p=>
+    p.name.toLowerCase().includes(term)||
+    p.description.toLowerCase().includes(term)
+  ).slice(0,7);
+
+  box.innerHTML=matches.length?matches.map(p=>`
+    <div class="search-result" data-detail="${esc(p.id)}">
+      <img src="${esc(p.image||fallbackImage())}" onerror="this.onerror=null;this.src='${fallbackImage()}'">
+      <div><strong>${esc(p.name)}</strong><small>${money(p.price)}</small></div>
+    </div>`).join(""):'<div class="search-result">'+esc(t("noSearch"))+'</div>';
+
+  box.style.display="block";
+}
+
+function applyLanguage(){
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==="ar"?"rtl":"ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.dataset.i18n;
+    if(translations[language][key])el.textContent=t(key);
+  });
+
+  document.getElementById("languageText").textContent=
+    language==="ar"?"English":"العربية";
+
+  document.getElementById("productSearch").placeholder=t("searchPlaceholder");
+  renderProducts();
+  renderFeatured();
+  updateCart();
+}
+
+function toggleLanguage(){
+  language=language==="ar"?"en":"ar";
+  localStorage.setItem("salahLanguage",language);
+  applyLanguage();
+}
+
+function validateOrder(){
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  const governorate=document.getElementById("customerGovernorate").value.trim();
+  const area=document.getElementById("customerArea").value.trim();
+  const address=document.getElementById("customerAddress").value.trim();
+
+  if(!name||!phone||!governorate||!area||!address)return false;
+
+  if(!/^\+?[0-9\s()-]{9,18}$/.test(phone)){
+    document.getElementById("checkoutError").textContent=t("invalidPhone");
+    return false;
+  }
+  return true;
+}
+
+function submitOrder(event){
+  event.preventDefault();
+  if(submitting)return;
+
+  if(!cart.length){alert(t("emptyError"));return}
+  if(!validateOrder())return;
+
+  for(const item of cart){
+    const p=findProduct(item.id);
+    if(!p||item.qty>stockOf(p)){
+      document.getElementById("checkoutError").textContent=t("stockError");
+      loadProducts();
+      return;
+    }
+  }
+
+  const customer={
+    name:document.getElementById("customerName").value.trim(),
+    phone:document.getElementById("customerPhone").value.trim(),
+    governorate:document.getElementById("customerGovernorate").value.trim(),
+    area:document.getElementById("customerArea").value.trim(),
+    address:document.getElementById("customerAddress").value.trim(),
+    notes:document.getElementById("customerNotes").value.trim()
+  };
+
+  const payload={
+    orderId:"ORDER_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
+    customer:customer,
+    items:cart.map(x=>({id:x.id,qty:x.qty}))
+  };
+
+  submitting=true;
+  const button=document.getElementById("confirmOrderButton");
+  const errorBox=document.getElementById("checkoutError");
+
+  button.disabled=true;
+  button.textContent=t("sending");
+  errorBox.textContent="";
+
+  let finished=false;
+  const callbackName="salahOrderCallback_"+Date.now();
+  const script=document.createElement("script");
+
+  const timeout=setTimeout(()=>finish(false,null),45000);
+
+  function finish(success,result){
+    if(finished)return;
+    finished=true;
+    clearTimeout(timeout);
+
+    try{delete window[callbackName]}catch(e){}
+    if(script.parentNode)script.parentNode.removeChild(script);
+
+    submitting=false;
+    button.disabled=false;
+    button.textContent=t("confirmOrder");
+
+    if(!success||!result||result.success===false||result.error){
+      errorBox.textContent=t("orderFailed");
+      return;
+    }
+
+    cart=[];
+    updateCart();
+    document.getElementById("checkoutForm").reset();
+    closeDrawers();
+    loadProducts();
+
+    if(result.notificationSent===false)alert(t("orderNotifyError"));
+    else alert(t("orderSuccess"));
+  }
+
+  window[callbackName]=result=>finish(true,result);
+  script.onerror=()=>finish(false,null);
+
+  script.src=API_URL+
+    "?action=placeOrder"+
+    "&callback="+encodeURIComponent(callbackName)+
+    "&payload="+encodeURIComponent(JSON.stringify(payload));
+
+  document.body.appendChild(script);
+}
+
+document.addEventListener("click",function(event){
+
+  const closeButton=event.target.closest("[data-close]");
+  if(closeButton){
+    event.preventDefault();
+    closeDrawers();
+    return;
+  }
+
+  if(event.target===document.getElementById("overlay")){
+    closeDrawers();
+    return;
+  }
+
+  const add=event.target.closest("[data-add]");
+  if(add){addToCart(add.dataset.add);return}
+
+  const detail=event.target.closest("[data-detail]");
+  if(detail)return;
+
+  const qty=event.target.closest("[data-qty]");
+  if(qty){
+    changeQty(qty.dataset.qty,Number(qty.dataset.amount));
+    return;
+  }
+
+  const remove=event.target.closest("[data-remove]");
+  if(remove){removeFromCart(remove.dataset.remove);return}
+
+  const category=event.target.closest("[data-category]");
+  if(category){
+    setFilter(category.dataset.category);
+    document.getElementById("products-section").scrollIntoView();
+    return;
+  }
+
+  const filter=event.target.closest("[data-filter]");
+  if(filter){setFilter(filter.dataset.filter);return}
+});
+
+document.addEventListener("keydown",function(event){
+  if(event.key==="Escape")closeDrawers();
+});
+
+document.getElementById("openCart").addEventListener("click",()=>{
+  showDrawer("cartDrawer");
+});
+
+document.getElementById("checkoutButton").addEventListener("click",()=>{
+  if(!cart.length)return;
+  showDrawer("checkoutDrawer");
+});
+
+document.getElementById("languageButton").addEventListener("click",toggleLanguage);
+
+document.getElementById("productSearch").addEventListener("input",function(){
+  searchTerm=this.value;
+  showSearchResults();
+  renderProducts();
+});
+
+document.getElementById("searchButton").addEventListener("click",()=>{
+  document.getElementById("products-section").scrollIntoView();
+  document.getElementById("searchResults").style.display="none";
+});
+
+document.getElementById("checkoutForm").addEventListener("submit",submitOrder);
+
+document.addEventListener("click",function(event){
+  if(!event.target.closest(".search-wrap")){
+    document.getElementById("searchResults").style.display="none";
+  }
+});
+
+applyLanguage();
+loadProducts();
+setInterval(loadProducts,300000);
+</script>
+
+</body>
+</html>
